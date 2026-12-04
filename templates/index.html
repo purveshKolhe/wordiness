@@ -339,7 +339,7 @@
       flex-wrap: wrap;
     }
 
-    /* Errors */
+    /* Errors & Notices */
     .error-box {
       background: var(--error-bg);
       color: var(--error-text);
@@ -347,6 +347,15 @@
       padding: 0.8rem 1rem;
       margin-bottom: 1.25rem;
       font-size: 0.92rem;
+    }
+
+    .notice-box {
+      background: #f5f1e6;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.95rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.86rem;
     }
 
     /* Results Layout */
@@ -541,6 +550,7 @@
       <!-- Results Panel -->
       <div id="results-panel" class="panel hidden">
         <label class="section-label" id="results-title">Results</label>
+        <div id="notice-box" class="notice-box hidden"></div>
 
         <div class="stats" id="stats-row"></div>
 
@@ -786,6 +796,15 @@
       panel.classList.remove("hidden");
       document.getElementById("results-title").textContent =
         mode === "generator" ? "Generated Playable Board" : "Solver Results";
+
+      const noticeBox = document.getElementById("notice-box");
+      if (data.notice) {
+        noticeBox.textContent = data.notice;
+        noticeBox.classList.remove("hidden");
+      } else {
+        noticeBox.textContent = "";
+        noticeBox.classList.add("hidden");
+      }
 
       // Stats
       const stats = [
